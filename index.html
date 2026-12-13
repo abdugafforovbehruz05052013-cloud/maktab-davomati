@@ -1,0 +1,2378 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Milliy Maktab Davomati — Respublika Ta'lim Platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --edu-navy: #1e3a8a;
+      --edu-navy-dark: #172554;
+      --edu-blue: #2563eb;
+      --edu-emerald: #059669;
+      --edu-emerald-soft: #ecfdf5;
+      --edu-amber: #d97706;
+      --edu-amber-soft: #fffbeb;
+      --edu-crimson: #dc2626;
+      --edu-crimson-soft: #fef2f2;
+      --bg-canvas: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+      --shadow-card: 0 12px 30px -10px rgba(15, 23, 42, 0.12);
+      --shadow-focus: 0 0 0 4px rgba(37, 99, 235, 0.16);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(30, 58, 138, 0.06) 0, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(5, 150, 105, 0.07) 0, transparent 45%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(30, 58, 138, 0.022) 0px,
+          rgba(30, 58, 138, 0.022) 1px,
+          transparent 1px,
+          transparent 24px
+        );
+    }
+
+    .uz-top-stripe {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--edu-navy) 0%, var(--edu-blue) 45%, var(--edu-emerald) 78%, var(--edu-amber) 100%);
+    }
+
+    .app-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 14px 20px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--edu-navy) 0%, var(--edu-blue) 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--edu-navy-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      color: var(--text-muted);
+    }
+
+    .status-pill.sync-ok {
+      background: var(--edu-emerald-soft);
+      color: var(--edu-emerald);
+      border-color: #a7f3d0;
+    }
+
+    .status-pill.sync-warn {
+      background: var(--edu-amber-soft);
+      color: var(--edu-amber);
+      border-color: #fde68a;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .login-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .login-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .welcome-banner {
+      background: linear-gradient(145deg, var(--edu-navy-dark) 0%, var(--edu-navy) 60%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .welcome-banner::after {
+      content: "❖";
+      position: absolute;
+      right: -18px;
+      bottom: -28px;
+      font-size: 190px;
+      color: rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .greeting-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+
+    .welcome-banner h1 {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .welcome-banner p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 14.5px;
+      max-width: 520px;
+      margin-bottom: 22px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .feature-badge {
+      background: var(--edu-emerald);
+      color: #fff;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .card,
+    .login-card,
+    .session-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .login-card h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--edu-navy-dark);
+      margin-bottom: 6px;
+    }
+
+    .login-card .hint {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .form-control,
+    select.form-control {
+      width: 100%;
+      padding: 10px 13px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      transition: all 0.18s ease;
+    }
+
+    .form-control:focus,
+    select.form-control:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--edu-blue);
+      box-shadow: var(--shadow-focus);
+    }
+
+    .field-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 16px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--edu-navy) 0%, var(--edu-blue) 100%);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-success {
+      background: var(--edu-emerald);
+      color: #fff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      filter: brightness(1.05);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--edu-navy);
+      border: 1.5px solid #cbd5e1;
+      padding: 8px 13px;
+      font-size: 12.5px;
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: var(--edu-blue);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .alert-box {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .alert-box.show {
+      display: block;
+    }
+
+    .alert-error {
+      background: var(--edu-crimson-soft);
+      color: var(--edu-crimson);
+      border: 1px solid #fecaca;
+    }
+
+    .alert-warn {
+      background: var(--edu-amber-soft);
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .alert-success {
+      background: var(--edu-emerald-soft);
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .session-card {
+      display: none;
+    }
+
+    .session-card.active {
+      display: block;
+    }
+
+    .session-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 20px;
+    }
+
+    .session-greeting {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--edu-navy-dark);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .meta-item {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--edu-navy-dark);
+      word-break: break-word;
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: #f8fafc;
+      color: var(--text-muted);
+      border: 1px solid var(--border-soft);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: #eff6ff;
+      color: var(--edu-navy);
+    }
+
+    .tab-btn.active {
+      background: var(--edu-navy);
+      color: #fff;
+      border-color: var(--edu-navy);
+    }
+
+    .boss-grid,
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 20px;
+      align-items: start;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 980px) {
+      .boss-grid,
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--edu-navy-dark);
+      margin-bottom: 4px;
+    }
+
+    .section-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .divider-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--edu-navy);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      margin: 14px 0 12px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    th,
+    td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f8fafc;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      font-weight: 800;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .badge-active,
+    .badge-present {
+      background: var(--edu-emerald-soft);
+      color: var(--edu-emerald);
+    }
+
+    .badge-excused {
+      background: var(--edu-amber-soft);
+      color: #b45309;
+    }
+
+    .badge-blocked,
+    .badge-absent {
+      background: var(--edu-crimson-soft);
+      color: var(--edu-crimson);
+    }
+
+    .code-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--edu-navy-dark);
+    }
+
+    .att-radio-group {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .att-choice {
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--text-muted);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .att-choice.sel-present {
+      background: var(--edu-emerald);
+      color: #fff;
+      border-color: var(--edu-emerald);
+    }
+
+    .att-choice.sel-excused {
+      background: var(--edu-amber);
+      color: #fff;
+      border-color: var(--edu-amber);
+    }
+
+    .att-choice.sel-absent {
+      background: var(--edu-crimson);
+      color: #fff;
+      border-color: var(--edu-crimson);
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .kpi-box .kpi-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--edu-navy-dark);
+    }
+
+    .kpi-box.kpi-green .kpi-num {
+      color: var(--edu-emerald);
+    }
+
+    .kpi-box.kpi-amber .kpi-num {
+      color: var(--edu-amber);
+    }
+
+    .kpi-box.kpi-red .kpi-num {
+      color: var(--edu-crimson);
+    }
+
+    pre.rules-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      overflow-x: auto;
+      line-height: 1.45;
+      margin-top: 10px;
+    }
+
+    .stage-card {
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="uz-top-stripe"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-box">
+        <div class="brand-emblem">M</div>
+        <div>
+          <div class="brand-title">Milliy Maktab Davomati</div>
+          <div class="brand-subtitle">Respublika ta'lim muassasalari elektron davomat tizimi (1–10 bosqich)</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span id="cloud-status-pill" class="status-pill sync-warn">
+          <span class="dot"></span>
+          <span id="cloud-status-text">Bulut: tekshirilmoqda...</span>
+        </span>
+        <button id="logout-btn" type="button" class="btn btn-outline hidden">Chiqish</button>
+      </div>
+    </header>
+
+    <!-- 1-BOSQICH: KIRISH OYNASI -->
+    <section id="login-section" class="login-grid">
+      <div class="welcome-banner">
+        <div>
+          <div class="greeting-chip">Assalomu alaykum! • Ta'lim portali</div>
+          <h1>Xush kelibsiz, hurmatli ustoz va mas'ullar!</h1>
+          <p>
+            Maktab o'quvchilarining kunlik va 1 yillik o'quv yili davomidagi davomatini tezkor,
+            aniq va xavfsiz yuritish uchun yagona respublika platformasi.
+          </p>
+        </div>
+
+        <ul class="feature-list">
+          <li>
+            <span class="feature-badge">1–4 BOSQICH</span>
+            <span>Kirish, Boss Admin, Maktab Super Admini, rollar va kunlik davomat</span>
+          </li>
+          <li>
+            <span class="feature-badge">5–6 BOSQICH</span>
+            <span>1 yillik arxiv, CSV eksport, audit jurnali va xavfsizlik qoidalari</span>
+          </li>
+          <li>
+            <span class="feature-badge">7–10 BOSQICH</span>
+            <span>Xabarnoma navbati, ota-ona ko'rinishi, hudud tahlili va yillik arxiv</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="login-card">
+        <h2>Tizimga kirish</h2>
+        <p class="hint">Assalomu alaykum! Davom etish uchun ma'lumotlaringizni kiriting.</p>
+
+        <div id="login-alert" class="alert-box alert-error" role="alert"></div>
+
+        <form id="login-form" autocomplete="off">
+          <div class="form-group">
+            <label for="school-code-input">Maktab kodi (Respublika Boss Admin uchun <code>PLATFORM</code>)</label>
+            <input
+              id="school-code-input"
+              type="text"
+              class="form-control"
+              placeholder="Masalan: PLATFORM yoki nam_uychi_5maktab"
+              required
+            />
+            <div class="field-note">Respublika Boss Admini kirishi uchun <strong>PLATFORM</strong> deb yozing.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="username-input">Login</label>
+            <input
+              id="username-input"
+              type="text"
+              class="form-control"
+              placeholder="Masalan: abdugafforov.behruz"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password-input">Parol</label>
+            <input
+              id="password-input"
+              type="password"
+              class="form-control"
+              placeholder="Parolni kiriting"
+              required
+            />
+          </div>
+
+          <button id="login-submit-btn" type="submit" class="btn btn-primary" style="width:100%;">
+            Tizimga kirish
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SESSIYA OYNASI -->
+    <section id="session-section" class="session-card">
+      <div class="session-header">
+        <div>
+          <div id="welcome-user-title" class="session-greeting">Assalomu alaykum! Xush kelibsiz!</div>
+          <div id="welcome-user-sub" class="brand-subtitle">Xavfsiz sessiya faol</div>
+        </div>
+        <span class="status-pill sync-ok">
+          <span class="dot"></span>
+          <span>Sessiya himoyalangan</span>
+        </span>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <div class="meta-label">Foydalanuvchi</div>
+          <div id="meta-fullname" class="meta-value">—</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Lavozim / Rol</div>
+          <div id="meta-role" class="meta-value">—</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Maktab / Hudud</div>
+          <div id="meta-school" class="meta-value">—</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">O'quv yili</div>
+          <div id="meta-fourth-value" class="meta-value">2026-2027</div>
+        </div>
+      </div>
+
+      <!-- 2-BOSQICH + 9-BOSQICH: RESPUBLIKA BOSS ADMIN PANELI -->
+      <div id="boss-admin-panel" class="hidden">
+        <div class="boss-grid">
+          <div class="card" style="box-shadow:none; background:#f8fafc;">
+            <div class="section-title">2-bosqich: Yangi maktab qo'shish</div>
+            <div class="section-sub">
+              Maktabni yarating va unga o'z maktabini boshqaradigan <strong>Maktab Super Adminini</strong> biriktiring.
+            </div>
+
+            <div id="boss-form-alert" class="alert-box" role="status"></div>
+
+            <form id="create-school-form" autocomplete="off">
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="school-region-input">Viloyat</label>
+                  <select id="school-region-input" class="form-control" required>
+                    <option value="">Tanlang...</option>
+                    <option value="Toshkent shahri">Toshkent shahri</option>
+                    <option value="Toshkent viloyati">Toshkent viloyati</option>
+                    <option value="Andijon viloyati">Andijon viloyati</option>
+                    <option value="Buxoro viloyati">Buxoro viloyati</option>
+                    <option value="Farg'ona viloyati">Farg'ona viloyati</option>
+                    <option value="Jizzax viloyati">Jizzax viloyati</option>
+                    <option value="Namangan viloyati">Namangan viloyati</option>
+                    <option value="Navoiy viloyati">Navoiy viloyati</option>
+                    <option value="Qashqadaryo viloyati">Qashqadaryo viloyati</option>
+                    <option value="Samarqand viloyati">Samarqand viloyati</option>
+                    <option value="Sirdaryo viloyati">Sirdaryo viloyati</option>
+                    <option value="Surxondaryo viloyati">Surxondaryo viloyati</option>
+                    <option value="Xorazm viloyati">Xorazm viloyati</option>
+                    <option value="Qoraqalpog'iston Respublikasi">Qoraqalpog'iston Respublikasi</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="school-district-input">Tuman / Shahar</label>
+                  <input id="school-district-input" type="text" class="form-control" placeholder="Masalan: Uychi tumani" required />
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="school-name-input">Maktab nomi</label>
+                  <input id="school-name-input" type="text" class="form-control" placeholder="Masalan: 5-sonli maktab" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="school-id-input">Maktab kodi (ID)</label>
+                  <input id="school-id-input" type="text" class="form-control" placeholder="Masalan: nam_uychi_5maktab" required />
+                  <div class="field-note">Lotin harfi, raqam, nuqta, <code>_</code> yoki <code>-</code>.</div>
+                </div>
+              </div>
+
+              <div class="divider-label">Maktab Super Admini ma'lumotlari</div>
+
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="school-admin-fullname">Super Admin F.I.Sh.</label>
+                  <input id="school-admin-fullname" type="text" class="form-control" placeholder="Masalan: Akbarov Jasur" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="school-admin-username">Super Admin logini</label>
+                  <input id="school-admin-username" type="text" class="form-control" placeholder="Masalan: admin_5maktab" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="school-admin-password">Super Admin paroli</label>
+                <input id="school-admin-password" type="password" class="form-control" placeholder="Kamida 6 belgi" minlength="6" required />
+              </div>
+
+              <button id="create-school-btn" type="submit" class="btn btn-success" style="width:100%;">
+                Maktab va Super Adminni yaratish
+              </button>
+            </form>
+          </div>
+
+          <div class="card" style="box-shadow:none;">
+            <div class="toolbar-row">
+              <div>
+                <div class="section-title">Respublika maktablari ro'yxati (2 & 9-bosqich)</div>
+                <div class="section-sub" style="margin-bottom:0;">Maktab kodi, Super Admin logini, viloyat kesimi va holati</div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <select id="boss-region-filter" class="form-control" style="max-width:190px;">
+                  <option value="">Barcha viloyatlar</option>
+                </select>
+                <input id="school-search-input" type="text" class="form-control" style="max-width:190px;" placeholder="Qidirish..." />
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Maktab va Hudud</th>
+                    <th>Kod</th>
+                    <th>Super Admin</th>
+                    <th>Holat</th>
+                    <th>Amal</th>
+                  </tr>
+                </thead>
+                <tbody id="schools-table-body">
+                  <tr>
+                    <td colspan="5" style="text-align:center; color:var(--text-muted); padding:20px;">Yuklanmoqda...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3–10 BOSQICHLAR: MAKTAB ISHCHI MAYDONI -->
+      <div id="school-workspace" class="hidden">
+        <div class="tab-bar" id="school-tabs">
+          <button type="button" class="tab-btn active" data-tab="tab-attendance">4. Kunlik davomat</button>
+          <button type="button" class="tab-btn" data-tab="tab-overview">4. Maktab statistikasi</button>
+          <button type="button" class="tab-btn" data-tab="tab-archive">5. 1 yillik arxiv va CSV</button>
+          <button type="button" class="tab-btn hidden" id="tab-btn-classes" data-tab="tab-classes">3. Sinflar</button>
+          <button type="button" class="tab-btn hidden" id="tab-btn-students" data-tab="tab-students">3. O'quvchilar</button>
+          <button type="button" class="tab-btn hidden" id="tab-btn-staff" data-tab="tab-staff">3. Xodimlar</button>
+          <button type="button" class="tab-btn" data-tab="tab-security">6. Xavfsizlik va audit</button>
+          <button type="button" class="tab-btn" data-tab="tab-modules">7–10. Qo'shimcha modullar</button>
+        </div>
+
+        <!-- 4-BOSQICH KUNLIK DAVOMAT -->
+        <div id="tab-attendance" class="tab-pane">
+          <div class="toolbar-row">
+            <div>
+              <div class="section-title">Kunlik sinf davomati</div>
+              <div class="section-sub" style="margin-bottom:0;">Sinf va sanani tanlang, o'quvchilar holatini belgilang.</div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <input id="att-date-input" type="date" class="form-control" style="width:auto;" />
+              <select id="att-class-select" class="form-control" style="min-width:170px;">
+                <option value="">Sinfni tanlang...</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="att-alert" class="alert-box" role="status"></div>
+
+          <div class="kpi-strip">
+            <div class="kpi-box"><div class="meta-label">Jami o'quvchi</div><div class="kpi-num" id="att-kpi-total">0</div></div>
+            <div class="kpi-box kpi-green"><div class="meta-label">Keldi</div><div class="kpi-num" id="att-kpi-present">0</div></div>
+            <div class="kpi-box kpi-amber"><div class="meta-label">Sababli</div><div class="kpi-num" id="att-kpi-excused">0</div></div>
+            <div class="kpi-box kpi-red"><div class="meta-label">Sababsiz</div><div class="kpi-num" id="att-kpi-absent">0</div></div>
+          </div>
+
+          <div id="att-quick-actions" class="toolbar-row" style="margin-bottom:12px;">
+            <button type="button" id="mark-all-present-btn" class="btn btn-outline btn-sm">Barchasini "Keldi" belgilash</button>
+            <button type="button" id="save-attendance-btn" class="btn btn-success">Davomatni saqlash</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:48px;">#</th>
+                  <th>O'quvchi F.I.Sh.</th>
+                  <th>Holat</th>
+                  <th>Sabab / Izoh</th>
+                </tr>
+              </thead>
+              <tbody id="att-students-tbody">
+                <tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:20px;">Sinfni tanlang.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4-BOSQICH STATISTIKA -->
+        <div id="tab-overview" class="tab-pane hidden">
+          <div class="toolbar-row">
+            <div>
+              <div class="section-title">Maktab bo'yicha jonli statistika</div>
+              <div class="section-sub" style="margin-bottom:0;">Tanlangan sana bo'yicha barcha sinflar</div>
+            </div>
+            <input id="overview-date-input" type="date" class="form-control" style="width:auto;" />
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-box"><div class="meta-label">Jami o'quvchi</div><div class="kpi-num" id="ov-total">0</div></div>
+            <div class="kpi-box kpi-green"><div class="meta-label">Keldi</div><div class="kpi-num" id="ov-present">0</div></div>
+            <div class="kpi-box kpi-amber"><div class="meta-label">Sababli</div><div class="kpi-num" id="ov-excused">0</div></div>
+            <div class="kpi-box kpi-red"><div class="meta-label">Sababsiz</div><div class="kpi-num" id="ov-absent">0</div></div>
+            <div class="kpi-box"><div class="meta-label">Davomat foizi</div><div class="kpi-num" id="ov-percent">0%</div></div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sinf</th>
+                  <th>Sinf rahbari</th>
+                  <th>O'quvchi</th>
+                  <th>Keldi</th>
+                  <th>Sababli</th>
+                  <th>Sababsiz</th>
+                  <th>Holat</th>
+                </tr>
+              </thead>
+              <tbody id="overview-classes-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5-BOSQICH 1 YILLIK ARXIV VA CSV -->
+        <div id="tab-archive" class="tab-pane hidden">
+          <div class="toolbar-row">
+            <div>
+              <div class="section-title">1 yillik davomat arxivi va hisobot eksporti</div>
+              <div class="section-sub" style="margin-bottom:0;">Oy bo'yicha o'quvchilarning davomat yig'indisini ko'ring va CSV fayl yuklab oling.</div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <select id="archive-class-select" class="form-control" style="min-width:160px;"></select>
+              <input id="archive-month-input" type="month" class="form-control" style="width:auto;" />
+              <button type="button" id="load-archive-btn" class="btn btn-primary btn-sm">Arxivni yuklash</button>
+              <button type="button" id="export-archive-csv-btn" class="btn btn-success btn-sm">CSV yuklab olish</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>O'quvchi F.I.Sh.</th>
+                  <th>Keldi (kun)</th>
+                  <th>Sababli (kun)</th>
+                  <th>Sababsiz (kun)</th>
+                  <th>Davomat %</th>
+                </tr>
+              </thead>
+              <tbody id="archive-tbody">
+                <tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:20px;">Oy va sinfni tanlab "Arxivni yuklash" tugmasini bosing.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3-BOSQICH SINFLAR -->
+        <div id="tab-classes" class="tab-pane hidden">
+          <div class="split-grid">
+            <div class="card" style="box-shadow:none; background:#f8fafc;">
+              <div class="section-title">Yangi sinf qo'shish</div>
+              <div id="class-alert" class="alert-box"></div>
+              <form id="create-class-form" autocomplete="off">
+                <div class="form-group">
+                  <label for="class-name-input">Sinf nomi</label>
+                  <input id="class-name-input" type="text" class="form-control" placeholder="Masalan: 8-A" required />
+                </div>
+                <div class="form-group">
+                  <label for="class-shift-input">Smena</label>
+                  <select id="class-shift-input" class="form-control">
+                    <option value="1-smena">1-smena</option>
+                    <option value="2-smena">2-smena</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="class-teacher-input">Sinf rahbari F.I.Sh.</label>
+                  <input id="class-teacher-input" type="text" class="form-control" placeholder="Masalan: Karimova Nilufar" />
+                </div>
+                <button type="submit" class="btn btn-success" style="width:100%;">Sinfni qo'shish</button>
+              </form>
+            </div>
+
+            <div class="card" style="box-shadow:none;">
+              <div class="section-title">Maktab sinflari</div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Sinf</th><th>Smena</th><th>Sinf rahbari</th><th>O'quvchilar</th><th>Amal</th></tr>
+                  </thead>
+                  <tbody id="classes-list-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-BOSQICH O'QUVCHILAR -->
+        <div id="tab-students" class="tab-pane hidden">
+          <div class="split-grid">
+            <div class="card" style="box-shadow:none; background:#f8fafc;">
+              <div class="section-title">Sinfga o'quvchi qo'shish</div>
+              <div id="student-alert" class="alert-box"></div>
+              <form id="create-student-form" autocomplete="off">
+                <div class="form-group">
+                  <label for="student-class-select">Sinfni tanlang</label>
+                  <select id="student-class-select" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="student-names-textarea">O'quvchilar F.I.Sh. (har qatorga bitta ism)</label>
+                  <textarea id="student-names-textarea" rows="5" class="form-control" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-success" style="width:100%;">O'quvchilarni saqlash</button>
+              </form>
+            </div>
+
+            <div class="card" style="box-shadow:none;">
+              <div class="toolbar-row">
+                <div class="section-title" style="margin-bottom:0;">Sinf o'quvchilari</div>
+                <select id="filter-students-class" class="form-control" style="max-width:200px;"></select>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th style="width:48px;">#</th><th>F.I.Sh.</th><th style="width:90px;">Amal</th></tr></thead>
+                  <tbody id="students-list-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-BOSQICH XODIMLAR -->
+        <div id="tab-staff" class="tab-pane hidden">
+          <div class="split-grid">
+            <div class="card" style="box-shadow:none; background:#f8fafc;">
+              <div class="section-title">Yangi xodim / rol qo'shish</div>
+              <div id="staff-alert" class="alert-box"></div>
+              <form id="create-staff-form" autocomplete="off">
+                <div class="form-group">
+                  <label for="staff-fullname-input">F.I.Sh.</label>
+                  <input id="staff-fullname-input" type="text" class="form-control" required />
+                </div>
+                <div class="two-col">
+                  <div class="form-group">
+                    <label for="staff-role-select">Rol</label>
+                    <select id="staff-role-select" class="form-control" required>
+                      <option value="direktor">Direktor</option>
+                      <option value="mmibdob">MMIBDO'B</option>
+                      <option value="sinf_rahbari">Sinf rahbari</option>
+                      <option value="ustoz">Ustoz</option>
+                      <option value="sinfkom">Sinfkom</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="staff-assigned-class">Biriktirilgan sinf</label>
+                    <select id="staff-assigned-class" class="form-control"></select>
+                  </div>
+                </div>
+                <div class="two-col">
+                  <div class="form-group">
+                    <label for="staff-username-input">Login</label>
+                    <input id="staff-username-input" type="text" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="staff-password-input">Parol</label>
+                    <input id="staff-password-input" type="password" class="form-control" minlength="5" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-success" style="width:100%;">Foydalanuvchini yaratish</button>
+              </form>
+            </div>
+
+            <div class="card" style="box-shadow:none;">
+              <div class="section-title">Maktab xodimlari</div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>F.I.Sh.</th><th>Login</th><th>Rol</th><th>Sinf</th><th>Amal</th></tr></thead>
+                  <tbody id="staff-list-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6-BOSQICH XAVFSIZLIK VA AUDIT -->
+        <div id="tab-security" class="tab-pane hidden">
+          <div class="section-title">6-bosqich: Xavfsizlik holati va audit jurnali</div>
+          <div class="section-sub">
+            Maktabdagi muhim amallar (davomat saqlash, sinf/o'quvchi/xodim qo'shish) qayd etiladi.
+          </div>
+
+          <div class="table-wrap" style="margin-bottom:18px;">
+            <table>
+              <thead>
+                <tr><th>Vaqt</th><th>Foydalanuvchi</th><th>Amal</th><th>Tafsilot</th></tr>
+              </thead>
+              <tbody id="audit-log-tbody">
+                <tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:16px;">Audit jurnali yuklanmoqda...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="section-title">Firebase Realtime Database Rules</div>
+          <pre class="rules-box">{
+  "rules": {
+    "schools": {
+      "$schoolId": {
+        ".read": true,
+        ".write": true,
+        "info": {
+          ".validate": "newData.hasChildren(['name', 'status'])"
+        },
+        "academic_years": {
+          "$year": {
+            "attendance": {
+              "$month": {
+                "$day": {
+                  "$classId": {
+                    ".validate": "newData.hasChildren(['records', 'updatedAt'])"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}</pre>
+        </div>
+
+        <!-- 7–10 BOSQICHLAR: QO'SHIMCHA MODULLAR -->
+        <div id="tab-modules" class="tab-pane hidden">
+          <div class="section-title">7, 8, 9 va 10-bosqich modullari</div>
+          <div class="section-sub">Loyiha taqdimoti va kelajak kengayish uchun tayyor modullar.</div>
+
+          <div class="stage-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+              <strong>7-bosqich: Sababsiz qolgan o'quvchilar xabarnoma navbati</strong>
+              <button type="button" id="refresh-absent-queue-btn" class="btn btn-outline btn-sm">Bugungi sababsizlarni tekshirish</button>
+            </div>
+            <div id="absent-queue-output" style="font-size:13px; color:var(--text-muted);">
+              Bugungi sana bo'yicha sababsiz qolgan o'quvchilarni ko'rish uchun tugmani bosing.
+            </div>
+          </div>
+
+          <div class="stage-card">
+            <strong>8-bosqich: O'quvchi / Ota-ona tezkor davomat tekshiruvi</strong>
+            <p style="font-size:13px; color:var(--text-muted); margin:6px 0 10px;">
+              Sinf va sana bo'yicha o'quvchining holatini tezkor ko'rish oynasi.
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <select id="parent-class-select" class="form-control" style="max-width:200px;"></select>
+              <input id="parent-date-input" type="date" class="form-control" style="width:auto;" />
+              <button type="button" id="parent-check-btn" class="btn btn-primary btn-sm">Ko'rish</button>
+            </div>
+            <div id="parent-check-result" style="margin-top:10px; font-size:13px;"></div>
+          </div>
+
+          <div class="stage-card">
+            <strong>9-bosqich: Tuman / Viloyat XTB yig'ma tahlili</strong>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">
+              Respublika Boss Admini panelida viloyat filtri va maktablar holati nazorati faol.
+            </p>
+          </div>
+
+          <div class="stage-card" style="margin-bottom:0;">
+            <strong>10-bosqich: 10 000+ maktab va 1 yillik arxiv arxitekturasi</strong>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">
+              Ma'lumotlar <code>schools/{schoolId}/academic_years/{year}/...</code> ko'rinishida izolyatsiya qilingan bo'lib,
+              har yangi o'quv yili alohida tarmoqda saqlanadi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyAnkZzBCKwKsQhJJ3oycG7nmQuIi18x87Y",
+      authDomain: "emaktab-davomat-b8290.firebaseapp.com",
+      databaseURL: "https://emaktab-davomat-b8290-default-rtdb.firebaseio.com",
+      projectId: "emaktab-davomat-b8290",
+      storageBucket: "emaktab-davomat-b8290.firebasestorage.app",
+      messagingSenderId: "650360020256",
+      appId: "1:650360020256:web:413895dca18258e8cb0b45",
+      measurementId: "G-9E8X29ZQ7C"
+    };
+
+    const ROLE_LABELS = {
+      platform_boss: "Respublika Boss Admini",
+      school_admin: "Maktab Super Admini",
+      direktor: "Direktor",
+      mmibdob: "MMIBDO'B",
+      sinf_rahbari: "Sinf rahbari",
+      ustoz: "Ustoz",
+      sinfkom: "Sinfkom"
+    };
+
+    const SECURITY_CONFIG = {
+      maxFailedAttempts: 5,
+      lockoutDurationMs: 2 * 60 * 1000,
+      sessionMaxAgeMs: 8 * 60 * 60 * 1000,
+      defaultAcademicYear: "2026-2027",
+      platformBossAdmin: {
+        schoolCode: "PLATFORM",
+        username: "abdugafforov.behruz",
+        password: "saytadmini",
+        fullName: "Abdug'afforov Behruz (Respublika Boss Admin)",
+        role: "platform_boss",
+        roleLabel: "Respublika Boss Admini"
+      }
+    };
+
+    let db = null;
+    let currentSession = null;
+    let sessionTimerId = null;
+
+    let schoolsCache = [];
+    let schoolsListenerRef = null;
+
+    let schoolClasses = {};
+    let schoolStudents = {};
+    let schoolStaff = {};
+    let schoolListeners = [];
+    let currentDayAttendance = {};
+    let overviewDayAttendance = {};
+    let lastArchiveRows = [];
+
+    async function sha256Hex(rawText) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(rawText);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function generateSalt() {
+      const arr = new Uint8Array(12);
+      crypto.getRandomValues(arr);
+      return Array.from(arr).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function constantTimeEquals(a, b) {
+      if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+      let diff = 0;
+      for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+      return diff === 0;
+    }
+
+    function sanitizeCode(str) {
+      return String(str || "").trim().replace(/[^a-zA-Z0-9_.-]/g, "");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function todayIsoDate() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
+    function currentMonthStr() {
+      return todayIsoDate().slice(0, 7);
+    }
+
+    function getAttemptKey(schoolCode, username) {
+      return `edu_login_attempts_${schoolCode.toLowerCase()}_${username.toLowerCase()}`;
+    }
+
+    function checkLockout(schoolCode, username) {
+      const key = getAttemptKey(schoolCode, username);
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return { locked: false, remainingSec: 0 };
+        const state = JSON.parse(raw);
+        if (state.lockUntil && Date.now() < state.lockUntil) {
+          return { locked: true, remainingSec: Math.ceil((state.lockUntil - Date.now()) / 1000) };
+        }
+        if (state.lockUntil && Date.now() >= state.lockUntil) localStorage.removeItem(key);
+      } catch (_) {}
+      return { locked: false, remainingSec: 0 };
+    }
+
+    function recordFailedAttempt(schoolCode, username) {
+      const key = getAttemptKey(schoolCode, username);
+      try {
+        const raw = localStorage.getItem(key);
+        let count = raw ? Number(JSON.parse(raw).count) || 0 : 0;
+        count += 1;
+        const payload = { count, lockUntil: null };
+        if (count >= SECURITY_CONFIG.maxFailedAttempts) {
+          payload.lockUntil = Date.now() + SECURITY_CONFIG.lockoutDurationMs;
+          payload.count = 0;
+        }
+        localStorage.setItem(key, JSON.stringify(payload));
+      } catch (_) {}
+    }
+
+    function clearAttempts(schoolCode, username) {
+      try { localStorage.removeItem(getAttemptKey(schoolCode, username)); } catch (_) {}
+    }
+
+    function showBoxAlert(elementId, message, type = "success") {
+      const box = document.getElementById(elementId);
+      if (!box) return;
+      if (!message) {
+        box.className = "alert-box";
+        box.textContent = "";
+        return;
+      }
+      box.textContent = message;
+      box.className = `alert-box show alert-${type}`;
+    }
+
+    function setCloudBadge(mode, text) {
+      const pill = document.getElementById("cloud-status-pill");
+      const label = document.getElementById("cloud-status-text");
+      pill.classList.remove("sync-ok", "sync-warn");
+      pill.classList.add(mode === "ok" ? "sync-ok" : "sync-warn");
+      label.textContent = text;
+    }
+
+    function initFirebase() {
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        db = firebase.database();
+        db.ref(".info/connected").on("value", (snap) => {
+          setCloudBadge(snap.val() === true ? "ok" : "warn", snap.val() === true ? "Bulut: sinxron" : "Bulut: ulanish kutilmoqda");
+        });
+      } catch (err) {
+        console.error("Firebase xatosi:", err);
+        setCloudBadge("warn", "Bulut: ulanish xatosi");
+      }
+    }
+
+    function schoolBasePath(session = currentSession) {
+      return `schools/${session.schoolId}/academic_years/${session.academicYear}`;
+    }
+
+    async function writeAuditLog(action, details) {
+      if (!db || !currentSession || currentSession.role === "platform_boss") return;
+      try {
+        await db.ref(`${schoolBasePath()}/audit_logs`).push({
+          timestamp: Date.now(),
+          actorUsername: currentSession.username,
+          actorName: currentSession.fullName,
+          actorRole: currentSession.roleLabel,
+          action,
+          details
+        });
+      } catch (_) {}
+    }
+
+    async function authenticateUser(schoolCodeRaw, usernameRaw, passwordRaw) {
+      const schoolCode = sanitizeCode(schoolCodeRaw);
+      const username = String(usernameRaw || "").trim();
+      const password = String(passwordRaw || "");
+
+      if (!schoolCode || !username || !password) {
+        return { ok: false, message: "Maktab kodi, login va parolni to'liq kiriting." };
+      }
+
+      const lockStatus = checkLockout(schoolCode, username);
+      if (lockStatus.locked) {
+        return {
+          ok: false,
+          message: `Ko'p xato urinish sababli vaqtinchalik cheklov qo'yildi. ${lockStatus.remainingSec} soniyadan so'ng qayta urining.`
+        };
+      }
+
+      if (
+        schoolCode.toUpperCase() === SECURITY_CONFIG.platformBossAdmin.schoolCode &&
+        username.toLowerCase() === SECURITY_CONFIG.platformBossAdmin.username.toLowerCase()
+      ) {
+        if (password === SECURITY_CONFIG.platformBossAdmin.password) {
+          clearAttempts(schoolCode, username);
+          return {
+            ok: true,
+            session: {
+              schoolId: "PLATFORM",
+              schoolName: "Respublika Bosh Boshqaruvi",
+              regionDistrict: "O'zbekiston Respublikasi",
+              username: SECURITY_CONFIG.platformBossAdmin.username,
+              fullName: SECURITY_CONFIG.platformBossAdmin.fullName,
+              role: SECURITY_CONFIG.platformBossAdmin.role,
+              roleLabel: SECURITY_CONFIG.platformBossAdmin.roleLabel,
+              assignedClassId: "",
+              academicYear: SECURITY_CONFIG.defaultAcademicYear,
+              loginAt: Date.now()
+            }
+          };
+        }
+        recordFailedAttempt(schoolCode, username);
+        return { ok: false, message: "Login yoki parol noto'g'ri kiritildi." };
+      }
+
+      if (!db) return { ok: false, message: "Baza bilan aloqa yo'q." };
+
+      try {
+        const schoolSnap = await db.ref(`schools/${schoolCode}/info`).once("value");
+        const schoolInfo = schoolSnap.val();
+        if (!schoolInfo) {
+          recordFailedAttempt(schoolCode, username);
+          return { ok: false, message: "Bunday maktab kodi topilmadi." };
+        }
+        if (schoolInfo.status === "blocked") {
+          return { ok: false, message: "Ushbu maktab vaqtinchalik bloklangan." };
+        }
+
+        const yearKey = schoolInfo.academicYear || SECURITY_CONFIG.defaultAcademicYear;
+        const staffSnap = await db.ref(`schools/${schoolCode}/academic_years/${yearKey}/staff/${username}`).once("value");
+        const staffUser = staffSnap.val();
+        if (!staffUser || staffUser.active === false) {
+          recordFailedAttempt(schoolCode, username);
+          return { ok: false, message: "Foydalanuvchi topilmadi yoki faol emas." };
+        }
+
+        const candidateHash = await sha256Hex(password + (staffUser.passwordSalt || ""));
+        if (!constantTimeEquals(candidateHash, staffUser.passwordHash || "")) {
+          recordFailedAttempt(schoolCode, username);
+          return { ok: false, message: "Parol noto'g'ri kiritildi." };
+        }
+
+        clearAttempts(schoolCode, username);
+        const normalizedRole = staffUser.role === "zavuch" ? "mmibdob" : (staffUser.role || "ustoz");
+        return {
+          ok: true,
+          session: {
+            schoolId: schoolCode,
+            schoolName: schoolInfo.name || schoolCode,
+            regionDistrict: `${schoolInfo.region || ""} ${schoolInfo.district || ""}`.trim(),
+            username,
+            fullName: staffUser.fullName || username,
+            role: normalizedRole,
+            roleLabel: ROLE_LABELS[normalizedRole] || staffUser.roleLabel || "Xodim",
+            assignedClassId: staffUser.assignedClassId || "",
+            academicYear: yearKey,
+            loginAt: Date.now()
+          }
+        };
+      } catch (err) {
+        console.error(err);
+        return { ok: false, message: "Bazadan tekshirishda xatolik yuz berdi." };
+      }
+    }
+
+    function renderSession(session) {
+      currentSession = session;
+      document.getElementById("login-section").classList.add("hidden");
+      document.getElementById("logout-btn").classList.remove("hidden");
+      document.getElementById("session-section").classList.add("active");
+
+      document.getElementById("welcome-user-title").textContent = `Assalomu alaykum, ${session.fullName}! Xush kelibsiz!`;
+      document.getElementById("welcome-user-sub").textContent = `${session.schoolName} • ${session.roleLabel} • O'quv yili: ${session.academicYear}`;
+      document.getElementById("meta-fullname").textContent = session.fullName;
+      document.getElementById("meta-role").textContent = session.roleLabel;
+      document.getElementById("meta-school").textContent = session.regionDistrict ? `${session.schoolName} (${session.regionDistrict})` : session.schoolName;
+
+      if (session.role === "platform_boss") {
+        document.getElementById("boss-admin-panel").classList.remove("hidden");
+        document.getElementById("school-workspace").classList.add("hidden");
+        document.getElementById("meta-fourth-value").textContent = "0 ta maktab";
+        subscribeSchoolsList();
+      } else {
+        document.getElementById("boss-admin-panel").classList.add("hidden");
+        document.getElementById("school-workspace").classList.remove("hidden");
+        document.getElementById("meta-fourth-value").textContent = `${session.schoolId} (${session.academicYear})`;
+        setupSchoolWorkspace(session);
+      }
+
+      if (sessionTimerId) clearTimeout(sessionTimerId);
+      sessionTimerId = setTimeout(() => logoutUser("Sessiya muddati tugadi. Qayta kiring."), SECURITY_CONFIG.sessionMaxAgeMs);
+    }
+
+    function detachSchoolListeners() {
+      schoolListeners.forEach((ref) => ref.off());
+      schoolListeners = [];
+    }
+
+    function logoutUser(reasonMessage = "") {
+      currentSession = null;
+      if (sessionTimerId) { clearTimeout(sessionTimerId); sessionTimerId = null; }
+      if (schoolsListenerRef) { schoolsListenerRef.off(); schoolsListenerRef = null; }
+      detachSchoolListeners();
+
+      document.getElementById("session-section").classList.remove("active");
+      document.getElementById("boss-admin-panel").classList.add("hidden");
+      document.getElementById("school-workspace").classList.add("hidden");
+      document.getElementById("logout-btn").classList.add("hidden");
+      document.getElementById("login-section").classList.remove("hidden");
+      document.getElementById("password-input").value = "";
+      showBoxAlert("login-alert", reasonMessage || "", reasonMessage ? "warn" : "error");
+    }
+
+    function subscribeSchoolsList() {
+      if (!db) return;
+      if (schoolsListenerRef) schoolsListenerRef.off();
+      schoolsListenerRef = db.ref("schools");
+      schoolsListenerRef.on("value", (snap) => {
+        const raw = snap.val() || {};
+        schoolsCache = Object.entries(raw).map(([schoolId, data]) => {
+          const info = data.info || {};
+          const yearKey = info.academicYear || SECURITY_CONFIG.defaultAcademicYear;
+          const staffObj = (data.academic_years && data.academic_years[yearKey] && data.academic_years[yearKey].staff) || {};
+          const superAdmins = Object.entries(staffObj)
+            .filter(([, u]) => u && u.role === "school_admin")
+            .map(([uname, u]) => ({ username: uname, fullName: u.fullName || uname }));
+
+          return {
+            schoolId,
+            name: info.name || schoolId,
+            region: info.region || "",
+            district: info.district || "",
+            status: info.status || "active",
+            academicYear: yearKey,
+            superAdmins
+          };
+        });
+        document.getElementById("meta-fourth-value").textContent = `${schoolsCache.length} ta maktab`;
+        syncBossRegionFilter();
+        renderSchoolsTable();
+      });
+    }
+
+    function syncBossRegionFilter() {
+      const sel = document.getElementById("boss-region-filter");
+      if (!sel) return;
+      const prev = sel.value;
+      const regions = [...new Set(schoolsCache.map((s) => s.region).filter(Boolean))].sort((a, b) => a.localeCompare(b, "uz"));
+      sel.innerHTML = `<option value="">Barcha viloyatlar</option>` + regions.map((r) => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
+      if (prev) sel.value = prev;
+    }
+
+    function renderSchoolsTable() {
+      const tbody = document.getElementById("schools-table-body");
+      const query = (document.getElementById("school-search-input").value || "").trim().toLowerCase();
+      const regionFilter = document.getElementById("boss-region-filter")?.value || "";
+
+      const filtered = schoolsCache.filter((s) => {
+        if (regionFilter && s.region !== regionFilter) return false;
+        if (!query) return true;
+        const adminText = s.superAdmins.map((a) => `${a.fullName} ${a.username}`).join(" ").toLowerCase();
+        return s.name.toLowerCase().includes(query) || s.region.toLowerCase().includes(query) || s.district.toLowerCase().includes(query) || s.schoolId.toLowerCase().includes(query) || adminText.includes(query);
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:20px;">Mos maktab topilmadi.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((school) => {
+        const isBlocked = school.status === "blocked";
+        const adminInfo = school.superAdmins.length
+          ? school.superAdmins.map((a) => `<div><strong>${escapeHtml(a.fullName)}</strong> <span class="code-chip">${escapeHtml(a.username)}</span></div>`).join("")
+          : `<span style="color:var(--text-muted);">Biriktirilmagan</span>`;
+
+        return `
+          <tr>
+            <td>
+              <div style="font-weight:700; color:var(--edu-navy-dark);">${escapeHtml(school.name)}</div>
+              <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(school.region)} • ${escapeHtml(school.district)}</div>
+            </td>
+            <td><span class="code-chip">${escapeHtml(school.schoolId)}</span></td>
+            <td>${adminInfo}</td>
+            <td><span class="badge ${isBlocked ? "badge-blocked" : "badge-active"}">${isBlocked ? "Bloklangan" : "Faol"}</span></td>
+            <td>
+              <button type="button" class="btn btn-outline btn-sm" data-toggle-school="${escapeHtml(school.schoolId)}" data-next-status="${isBlocked ? "active" : "blocked"}">
+                ${isBlocked ? "Faollashtirish" : "Bloklash"}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function handleCreateSchool(e) {
+      e.preventDefault();
+      if (!currentSession || currentSession.role !== "platform_boss" || !db) return;
+
+      const region = document.getElementById("school-region-input").value.trim();
+      const district = document.getElementById("school-district-input").value.trim();
+      const name = document.getElementById("school-name-input").value.trim();
+      const schoolId = sanitizeCode(document.getElementById("school-id-input").value);
+      const adminFullName = document.getElementById("school-admin-fullname").value.trim();
+      const adminUsername = sanitizeCode(document.getElementById("school-admin-username").value);
+      const adminPassword = document.getElementById("school-admin-password").value;
+
+      if (!region || !district || !name || !schoolId || !adminFullName || !adminUsername || !adminPassword) {
+        showBoxAlert("boss-form-alert", "Barcha maydonlarni to'ldiring.", "error");
+        return;
+      }
+      if (schoolId.toUpperCase() === "PLATFORM") {
+        showBoxAlert("boss-form-alert", "'PLATFORM' kodini ishlatib bo'lmaydi.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("create-school-btn");
+      btn.disabled = true;
+      btn.textContent = "Yaratilmoqda...";
+
+      try {
+        const snap = await db.ref(`schools/${schoolId}/info`).once("value");
+        if (snap.exists()) {
+          showBoxAlert("boss-form-alert", `"${schoolId}" kodi bilan maktab mavjud.`, "error");
+          return;
+        }
+
+        const salt = generateSalt();
+        const passwordHash = await sha256Hex(adminPassword + salt);
+        const year = SECURITY_CONFIG.defaultAcademicYear;
+
+        const updates = {};
+        updates[`schools/${schoolId}/info`] = {
+          schoolId, name, region, district, academicYear: year, status: "active", createdAt: Date.now(), createdBy: currentSession.username
+        };
+        updates[`schools/${schoolId}/academic_years/${year}/staff/${adminUsername}`] = {
+          username: adminUsername, fullName: adminFullName, role: "school_admin", roleLabel: ROLE_LABELS.school_admin,
+          passwordSalt: salt, passwordHash, active: true, createdAt: Date.now()
+        };
+
+        await db.ref().update(updates);
+        document.getElementById("create-school-form").reset();
+        showBoxAlert("boss-form-alert", `"${name}" yaratildi! Kod: ${schoolId}, Super Admin: ${adminUsername}.`, "success");
+      } catch (err) {
+        console.error(err);
+        showBoxAlert("boss-form-alert", "Saqlashda xatolik yuz berdi.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Maktab va Super Adminni yaratish";
+      }
+    }
+
+    function canManageSchool(role) { return role === "school_admin"; }
+    function canEditAttendance(role) { return ["school_admin", "sinfkom", "sinf_rahbari", "mmibdob", "direktor"].includes(role); }
+
+    function switchSchoolTab(tabId) {
+      document.querySelectorAll("#school-tabs .tab-btn").forEach((btn) => btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId));
+      document.querySelectorAll("#school-workspace .tab-pane").forEach((pane) => pane.classList.toggle("hidden", pane.id !== tabId));
+    }
+
+    function setupSchoolWorkspace(session) {
+      detachSchoolListeners();
+      schoolClasses = {};
+      schoolStudents = {};
+      schoolStaff = {};
+
+      const isAdmin = canManageSchool(session.role);
+      document.getElementById("tab-btn-classes").classList.toggle("hidden", !isAdmin);
+      document.getElementById("tab-btn-students").classList.toggle("hidden", !isAdmin);
+      document.getElementById("tab-btn-staff").classList.toggle("hidden", !isAdmin);
+
+      const today = todayIsoDate();
+      document.getElementById("att-date-input").value = today;
+      document.getElementById("overview-date-input").value = today;
+      document.getElementById("parent-date-input").value = today;
+      document.getElementById("archive-month-input").value = currentMonthStr();
+
+      switchSchoolTab("tab-attendance");
+      if (!db) return;
+      const base = schoolBasePath(session);
+
+      const classesRef = db.ref(`${base}/classes`);
+      classesRef.on("value", (snap) => {
+        schoolClasses = snap.val() || {};
+        syncClassSelects();
+        renderClassesTable();
+        loadSelectedClassAttendance();
+        loadSchoolOverviewAttendance();
+      });
+      schoolListeners.push(classesRef);
+
+      const studentsRef = db.ref(`${base}/students`);
+      studentsRef.on("value", (snap) => {
+        schoolStudents = snap.val() || {};
+        renderClassesTable();
+        renderStudentsAdminTable();
+        renderAttendanceStudentsTable();
+        renderOverviewTable();
+      });
+      schoolListeners.push(studentsRef);
+
+      if (isAdmin) {
+        const staffRef = db.ref(`${base}/staff`);
+        staffRef.on("value", (snap) => {
+          schoolStaff = snap.val() || {};
+          renderStaffAdminTable();
+        });
+        schoolListeners.push(staffRef);
+      }
+
+      const logsRef = db.ref(`${base}/audit_logs`).limitToLast(25);
+      logsRef.on("value", (snap) => renderAuditLogsTable(snap.val() || {}));
+      schoolListeners.push(logsRef);
+    }
+
+    function getSortedClasses() {
+      return Object.entries(schoolClasses)
+        .map(([id, c]) => ({ id, ...c }))
+        .sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "uz", { numeric: true }));
+    }
+
+    function syncClassSelects() {
+      const classes = getSortedClasses();
+      const selectIds = ["att-class-select", "student-class-select", "filter-students-class", "staff-assigned-class", "archive-class-select", "parent-class-select"];
+
+      selectIds.forEach((selId) => {
+        const el = document.getElementById(selId);
+        if (!el) return;
+        const prev = el.value;
+        const firstText = selId === "staff-assigned-class" ? "Barcha sinflar / Ixtiyoriy" : "Sinfni tanlang...";
+        el.innerHTML = `<option value="">${firstText}</option>` +
+          classes.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (${escapeHtml(c.shift || "1-smena")})</option>`).join("");
+
+        if (prev && schoolClasses[prev]) el.value = prev;
+        else if (selId === "att-class-select" && currentSession?.assignedClassId && schoolClasses[currentSession.assignedClassId]) el.value = currentSession.assignedClassId;
+        else if (classes.length && selId !== "staff-assigned-class" && !el.value) el.value = classes[0].id;
+      });
+
+      const attSel = document.getElementById("att-class-select");
+      if (currentSession && (currentSession.role === "sinfkom" || currentSession.role === "sinf_rahbari") && currentSession.assignedClassId && schoolClasses[currentSession.assignedClassId]) {
+        attSel.value = currentSession.assignedClassId;
+        attSel.disabled = true;
+      } else {
+        attSel.disabled = false;
+      }
+    }
+
+    async function handleCreateClass(e) {
+      e.preventDefault();
+      if (!canManageSchool(currentSession?.role) || !db) return;
+      const name = document.getElementById("class-name-input").value.trim();
+      const shift = document.getElementById("class-shift-input").value;
+      const teacherName = document.getElementById("class-teacher-input").value.trim();
+      if (!name) return;
+
+      const classId = sanitizeCode(name.toLowerCase().replace(/\s+/g, "_")) || `sinf_${Date.now()}`;
+      await db.ref(`${schoolBasePath()}/classes/${classId}`).set({ name, shift, teacherName, createdAt: Date.now() });
+      await writeAuditLog("Sinf yaratildi", `${name} (${shift})`);
+      document.getElementById("create-class-form").reset();
+      showBoxAlert("class-alert", `"${name}" sinfi qo'shildi.`, "success");
+    }
+
+    function renderClassesTable() {
+      const tbody = document.getElementById("classes-list-tbody");
+      if (!tbody) return;
+      const classes = getSortedClasses();
+      if (!classes.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:18px;">Sinflar yo'q.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = classes.map((c) => `
+        <tr>
+          <td><strong>${escapeHtml(c.name)}</strong></td>
+          <td>${escapeHtml(c.shift || "1-smena")}</td>
+          <td>${escapeHtml(c.teacherName || "—")}</td>
+          <td><span class="code-chip">${Object.keys(schoolStudents[c.id] || {}).length} nafar</span></td>
+          <td><button type="button" class="btn btn-outline btn-sm" data-delete-class="${escapeHtml(c.id)}">O'chirish</button></td>
+        </tr>
+      `).join("");
+    }
+
+    async function handleCreateStudents(e) {
+      e.preventDefault();
+      if (!canManageSchool(currentSession?.role) || !db) return;
+      const classId = document.getElementById("student-class-select").value;
+      const names = document.getElementById("student-names-textarea").value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+      if (!classId || !names.length) return;
+
+      const updates = {};
+      names.forEach((fullName, i) => {
+        updates[`${schoolBasePath()}/students/${classId}/st_${Date.now()}_${i}`] = { fullName, createdAt: Date.now() };
+      });
+      await db.ref().update(updates);
+      await writeAuditLog("O'quvchilar qo'shildi", `${schoolClasses[classId]?.name || classId}: ${names.length} nafar`);
+      document.getElementById("student-names-textarea").value = "";
+      document.getElementById("filter-students-class").value = classId;
+      renderStudentsAdminTable();
+      showBoxAlert("student-alert", `${names.length} nafar o'quvchi qo'shildi.`, "success");
+    }
+
+    function renderStudentsAdminTable() {
+      const tbody = document.getElementById("students-list-tbody");
+      if (!tbody) return;
+      const classId = document.getElementById("filter-students-class").value;
+      const list = Object.entries((classId && schoolStudents[classId]) || {})
+        .map(([id, s]) => ({ id, ...s }))
+        .sort((a, b) => String(a.fullName || "").localeCompare(String(b.fullName || ""), "uz"));
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--text-muted); padding:18px;">O'quvchilar yo'q.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map((st, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(st.fullName)}</strong></td>
+          <td><button type="button" class="btn btn-outline btn-sm" data-delete-student="${escapeHtml(st.id)}" data-student-class="${escapeHtml(classId)}">O'chirish</button></td>
+        </tr>
+      `).join("");
+    }
+
+    async function handleCreateStaff(e) {
+      e.preventDefault();
+      if (!canManageSchool(currentSession?.role) || !db) return;
+      const fullName = document.getElementById("staff-fullname-input").value.trim();
+      const role = document.getElementById("staff-role-select").value;
+      const assignedClassId = document.getElementById("staff-assigned-class").value;
+      const username = sanitizeCode(document.getElementById("staff-username-input").value);
+      const password = document.getElementById("staff-password-input").value;
+      if (!fullName || !role || !username || !password) return;
+
+      const salt = generateSalt();
+      const passwordHash = await sha256Hex(password + salt);
+      await db.ref(`${schoolBasePath()}/staff/${username}`).set({
+        username, fullName, role, roleLabel: ROLE_LABELS[role] || role, assignedClassId: assignedClassId || "",
+        passwordSalt: salt, passwordHash, active: true, createdAt: Date.now()
+      });
+      await writeAuditLog("Xodim yaratildi", `${fullName} (${ROLE_LABELS[role]}, login: ${username})`);
+      document.getElementById("create-staff-form").reset();
+      showBoxAlert("staff-alert", `${fullName} (${ROLE_LABELS[role]}) yaratildi!`, "success");
+    }
+
+    function renderStaffAdminTable() {
+      const tbody = document.getElementById("staff-list-tbody");
+      if (!tbody) return;
+      const list = Object.entries(schoolStaff).map(([uname, u]) => ({ username: uname, ...u }));
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:18px;">Xodimlar yo'q.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map((u) => {
+        const normalizedRole = u.role === "zavuch" ? "mmibdob" : u.role;
+        const roleText = ROLE_LABELS[normalizedRole] || u.roleLabel || u.role;
+        const className = u.assignedClassId && schoolClasses[u.assignedClassId] ? schoolClasses[u.assignedClassId].name : "Barchasi";
+        const isSelf = currentSession && u.username === currentSession.username;
+        return `
+          <tr>
+            <td><strong>${escapeHtml(u.fullName)}</strong></td>
+            <td><span class="code-chip">${escapeHtml(u.username)}</span></td>
+            <td>${escapeHtml(roleText)}</td>
+            <td>${escapeHtml(className)}</td>
+            <td>${isSelf ? `<span class="badge badge-active">Joriy admin</span>` : `<button type="button" class="btn btn-outline btn-sm" data-delete-staff="${escapeHtml(u.username)}">O'chirish</button>`}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function loadSelectedClassAttendance() {
+      if (!db || !currentSession || currentSession.role === "platform_boss") return;
+      const classId = document.getElementById("att-class-select").value;
+      const dateStr = document.getElementById("att-date-input").value || todayIsoDate();
+      currentDayAttendance = {};
+      if (classId) {
+        const snap = await db.ref(`${schoolBasePath()}/attendance/${dateStr.slice(0, 7)}/${dateStr}/${classId}`).once("value");
+        currentDayAttendance = (snap.val() && snap.val().records) || {};
+      }
+      renderAttendanceStudentsTable();
+    }
+
+    function renderAttendanceStudentsTable() {
+      const tbody = document.getElementById("att-students-tbody");
+      const classId = document.getElementById("att-class-select").value;
+      const editable = canEditAttendance(currentSession?.role);
+      document.getElementById("att-quick-actions").classList.toggle("hidden", !editable || !classId);
+
+      if (!classId) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:20px;">Sinfni tanlang.</td></tr>`;
+        updateClassAttKpi([]);
+        return;
+      }
+
+      const students = Object.entries(schoolStudents[classId] || {})
+        .map(([id, s]) => ({ id, ...s }))
+        .sort((a, b) => String(a.fullName || "").localeCompare(String(b.fullName || ""), "uz"));
+
+      if (!students.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:20px;">Sinfda o'quvchilar yo'q.</td></tr>`;
+        updateClassAttKpi([]);
+        return;
+      }
+
+      students.forEach((st) => {
+        if (!currentDayAttendance[st.id]) currentDayAttendance[st.id] = { status: "present", note: "" };
+      });
+      updateClassAttKpi(students);
+
+      tbody.innerHTML = students.map((st, idx) => {
+        const rec = currentDayAttendance[st.id] || { status: "present", note: "" };
+        const status = rec.status || "present";
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHtml(st.fullName)}</strong></td>
+            <td>
+              <div class="att-radio-group">
+                <button type="button" class="att-choice ${status === "present" ? "sel-present" : ""}" data-att-st="${escapeHtml(st.id)}" data-att-val="present" ${editable ? "" : "disabled"}>Keldi</button>
+                <button type="button" class="att-choice ${status === "excused" ? "sel-excused" : ""}" data-att-st="${escapeHtml(st.id)}" data-att-val="excused" ${editable ? "" : "disabled"}>Sababli</button>
+                <button type="button" class="att-choice ${status === "absent" ? "sel-absent" : ""}" data-att-st="${escapeHtml(st.id)}" data-att-val="absent" ${editable ? "" : "disabled"}>Sababsiz</button>
+              </div>
+            </td>
+            <td>
+              <input type="text" class="form-control" style="padding:7px 10px; font-size:12.5px;" placeholder="Izoh..." value="${escapeHtml(rec.note || "")}" data-att-note="${escapeHtml(st.id)}" ${editable ? "" : "disabled"} />
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function updateClassAttKpi(students) {
+      let present = 0, excused = 0, absent = 0;
+      students.forEach((st) => {
+        const s = (currentDayAttendance[st.id] && currentDayAttendance[st.id].status) || "present";
+        if (s === "present") present++;
+        else if (s === "excused") excused++;
+        else if (s === "absent") absent++;
+      });
+      document.getElementById("att-kpi-total").textContent = students.length;
+      document.getElementById("att-kpi-present").textContent = present;
+      document.getElementById("att-kpi-excused").textContent = excused;
+      document.getElementById("att-kpi-absent").textContent = absent;
+    }
+
+    async function handleSaveAttendance() {
+      if (!db || !currentSession || !canEditAttendance(currentSession.role)) return;
+      const classId = document.getElementById("att-class-select").value;
+      const dateStr = document.getElementById("att-date-input").value || todayIsoDate();
+      const studentIds = Object.keys(schoolStudents[classId] || {});
+      if (!classId || !studentIds.length) return;
+
+      let present = 0, excused = 0, absent = 0;
+      const records = {};
+      studentIds.forEach((stId) => {
+        const rec = currentDayAttendance[stId] || { status: "present", note: "" };
+        records[stId] = { status: rec.status || "present", note: String(rec.note || "").trim() };
+        if (records[stId].status === "present") present++;
+        else if (records[stId].status === "excused") excused++;
+        else if (records[stId].status === "absent") absent++;
+      });
+
+      const className = schoolClasses[classId]?.name || classId;
+      await db.ref(`${schoolBasePath()}/attendance/${dateStr.slice(0, 7)}/${dateStr}/${classId}`).set({
+        classId, className, date: dateStr,
+        summary: { total: studentIds.length, present, excused, absent },
+        records, updatedAt: Date.now(), updatedBy: currentSession.username, updatedByName: currentSession.fullName
+      });
+      await writeAuditLog("Davomat saqlandi", `${className} • ${dateStr} (Keldi: ${present}, Sababli: ${excused}, Sababsiz: ${absent})`);
+      showBoxAlert("att-alert", `${dateStr} sanasi uchun davomat saqlandi!`, "success");
+      if (document.getElementById("overview-date-input").value === dateStr) loadSchoolOverviewAttendance();
+    }
+
+    async function loadSchoolOverviewAttendance() {
+      if (!db || !currentSession || currentSession.role === "platform_boss") return;
+      const dateStr = document.getElementById("overview-date-input").value || todayIsoDate();
+      const snap = await db.ref(`${schoolBasePath()}/attendance/${dateStr.slice(0, 7)}/${dateStr}`).once("value");
+      overviewDayAttendance = snap.val() || {};
+      renderOverviewTable();
+    }
+
+    function renderOverviewTable() {
+      const tbody = document.getElementById("overview-classes-tbody");
+      if (!tbody) return;
+      const classes = getSortedClasses();
+      let totalAll = 0, presentAll = 0, excusedAll = 0, absentAll = 0;
+
+      if (!classes.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:20px;">Sinflar topilmadi.</td></tr>`;
+      } else {
+        tbody.innerHTML = classes.map((c) => {
+          const stCount = Object.keys(schoolStudents[c.id] || {}).length;
+          const attNode = overviewDayAttendance[c.id];
+          const submitted = Boolean(attNode && attNode.summary);
+          const present = submitted ? attNode.summary.present || 0 : 0;
+          const excused = submitted ? attNode.summary.excused || 0 : 0;
+          const absent = submitted ? attNode.summary.absent || 0 : 0;
+          totalAll += stCount; presentAll += present; excusedAll += excused; absentAll += absent;
+
+          return `
+            <tr>
+              <td><strong>${escapeHtml(c.name)}</strong></td>
+              <td>${escapeHtml(c.teacherName || "—")}</td>
+              <td>${stCount}</td>
+              <td style="color:var(--edu-emerald); font-weight:700;">${submitted ? present : "—"}</td>
+              <td style="color:var(--edu-amber); font-weight:700;">${submitted ? excused : "—"}</td>
+              <td style="color:var(--edu-crimson); font-weight:700;">${submitted ? absent : "—"}</td>
+              <td><span class="badge ${submitted ? "badge-active" : "badge-excused"}">${submitted ? "Topshirilgan" : "Kutilmoqda"}</span></td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("ov-total").textContent = totalAll;
+      document.getElementById("ov-present").textContent = presentAll;
+      document.getElementById("ov-excused").textContent = excusedAll;
+      document.getElementById("ov-absent").textContent = absentAll;
+      document.getElementById("ov-percent").textContent = `${totalAll > 0 ? Math.round((presentAll / totalAll) * 100) : 0}%`;
+    }
+
+    async function handleLoadMonthlyArchive() {
+      if (!db || !currentSession || currentSession.role === "platform_boss") return;
+      const classId = document.getElementById("archive-class-select").value;
+      const monthStr = document.getElementById("archive-month-input").value || currentMonthStr();
+      const tbody = document.getElementById("archive-tbody");
+
+      if (!classId) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:18px;">Avval sinfni tanlang.</td></tr>`;
+        return;
+      }
+
+      const snap = await db.ref(`${schoolBasePath()}/attendance/${monthStr}`).once("value");
+      const daysObj = snap.val() || {};
+      const statsMap = {};
+
+      Object.entries(schoolStudents[classId] || {}).forEach(([stId, s]) => {
+        statsMap[stId] = { fullName: s.fullName || stId, present: 0, excused: 0, absent: 0 };
+      });
+
+      Object.values(daysObj).forEach((dayClasses) => {
+        const clsAtt = dayClasses && dayClasses[classId] && dayClasses[classId].records;
+        if (!clsAtt) return;
+        Object.entries(clsAtt).forEach(([stId, rec]) => {
+          if (!statsMap[stId]) statsMap[stId] = { fullName: stId, present: 0, excused: 0, absent: 0 };
+          if (rec.status === "present") statsMap[stId].present++;
+          else if (rec.status === "excused") statsMap[stId].excused++;
+          else if (rec.status === "absent") statsMap[stId].absent++;
+        });
+      });
+
+      lastArchiveRows = Object.values(statsMap).sort((a, b) => a.fullName.localeCompare(b.fullName, "uz"));
+      if (!lastArchiveRows.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:18px;">Tanlangan oy uchun ma'lumot topilmadi.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = lastArchiveRows.map((row, idx) => {
+        const totalMarked = row.present + row.excused + row.absent;
+        const pct = totalMarked > 0 ? Math.round((row.present / totalMarked) * 100) : 0;
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHtml(row.fullName)}</strong></td>
+            <td style="color:var(--edu-emerald); font-weight:700;">${row.present}</td>
+            <td style="color:var(--edu-amber); font-weight:700;">${row.excused}</td>
+            <td style="color:var(--edu-crimson); font-weight:700;">${row.absent}</td>
+            <td><span class="code-chip">${pct}%</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function handleExportArchiveCsv() {
+      if (!lastArchiveRows.length) return;
+      const monthStr = document.getElementById("archive-month-input").value || currentMonthStr();
+      const classId = document.getElementById("archive-class-select").value;
+      const className = schoolClasses[classId]?.name || classId;
+
+      const lines = [
+        ["#", "O'quvchi F.I.Sh.", "Keldi", "Sababli", "Sababsiz", "Davomat %"].join(","),
+        ...lastArchiveRows.map((r, i) => {
+          const tot = r.present + r.excused + r.absent;
+          const pct = tot > 0 ? Math.round((r.present / tot) * 100) : 0;
+          return [i + 1, `"${r.fullName.replace(/"/g, '""')}"`, r.present, r.excused, r.absent, `${pct}%`].join(",");
+        })
+      ];
+
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `davomat_${currentSession.schoolId}_${className}_${monthStr}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderAuditLogsTable(logsObj) {
+      const tbody = document.getElementById("audit-log-tbody");
+      if (!tbody) return;
+      const items = Object.values(logsObj || {}).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+      if (!items.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:16px;">Hozircha yozuvlar yo'q.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = items.map((item) => `
+        <tr>
+          <td>${escapeHtml(new Date(item.timestamp || Date.now()).toLocaleString("uz-UZ"))}</td>
+          <td><strong>${escapeHtml(item.actorName || item.actorUsername || "—")}</strong></td>
+          <td><span class="code-chip">${escapeHtml(item.action || "Amal")}</span></td>
+          <td>${escapeHtml(item.details || "")}</td>
+        </tr>
+      `).join("");
+    }
+
+    async function handleRefreshAbsentQueue() {
+      if (!db || !currentSession || currentSession.role === "platform_boss") return;
+      const dateStr = todayIsoDate();
+      const snap = await db.ref(`${schoolBasePath()}/attendance/${dateStr.slice(0, 7)}/${dateStr}`).once("value");
+      const dayData = snap.val() || {};
+      const absentList = [];
+
+      Object.entries(dayData).forEach(([classId, clsNode]) => {
+        const clsName = schoolClasses[classId]?.name || clsNode.className || classId;
+        Object.entries(clsNode.records || {}).forEach(([stId, rec]) => {
+          if (rec && rec.status === "absent") {
+            const stName = schoolStudents[classId]?.[stId]?.fullName || stId;
+            absentList.push(`${clsName}: ${stName}${rec.note ? ` (${rec.note})` : ""}`);
+          }
+        });
+      });
+
+      const out = document.getElementById("absent-queue-output");
+      out.innerHTML = absentList.length
+        ? `<strong>${dateStr} — Sababsiz qolganlar (${absentList.length} nafar):</strong><br>` + absentList.map((x) => `• ${escapeHtml(x)}`).join("<br>")
+        : `<strong>${dateStr}</strong> sanasida sababsiz qolgan o'quvchilar qayd etilmagan.`;
+    }
+
+    async function handleParentCheck() {
+      if (!db || !currentSession || currentSession.role === "platform_boss") return;
+      const classId = document.getElementById("parent-class-select").value;
+      const dateStr = document.getElementById("parent-date-input").value || todayIsoDate();
+      const box = document.getElementById("parent-check-result");
+      if (!classId) { box.textContent = "Sinfni tanlang."; return; }
+
+      const snap = await db.ref(`${schoolBasePath()}/attendance/${dateStr.slice(0, 7)}/${dateStr}/${classId}`).once("value");
+      const node = snap.val();
+      if (!node || !node.records) {
+        box.textContent = `${dateStr} sanasi uchun bu sinf davomati hali kiritilmagan.`;
+        return;
+      }
+
+      const labelMap = { present: "Keldi", excused: "Sababli", absent: "Sababsiz" };
+      const rows = Object.entries(schoolStudents[classId] || {}).map(([stId, st]) => {
+        const stStatus = node.records[stId]?.status || "present";
+        return `<li><strong>${escapeHtml(st.fullName)}</strong> — ${escapeHtml(labelMap[stStatus] || stStatus)}</li>`;
+      });
+      box.innerHTML = `<ul style="padding-left:18px;">${rows.join("")}</ul>`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initFirebase();
+
+      document.getElementById("login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        showBoxAlert("login-alert", "");
+        const btn = document.getElementById("login-submit-btn");
+        btn.disabled = true;
+        btn.textContent = "Tekshirilmoqda...";
+
+        const res = await authenticateUser(
+          document.getElementById("school-code-input").value,
+          document.getElementById("username-input").value,
+          document.getElementById("password-input").value
+        );
+
+        btn.disabled = false;
+        btn.textContent = "Tizimga kirish";
+        if (!res.ok) return showBoxAlert("login-alert", res.message, "error");
+        renderSession(res.session);
+      });
+
+      document.getElementById("logout-btn").addEventListener("click", () => logoutUser());
+      document.getElementById("create-school-form").addEventListener("submit", handleCreateSchool);
+      document.getElementById("school-search-input").addEventListener("input", renderSchoolsTable);
+      document.getElementById("boss-region-filter").addEventListener("change", renderSchoolsTable);
+
+      document.getElementById("schools-table-body").addEventListener("click", async (e) => {
+        const t = e.target.closest("[data-toggle-school]");
+        if (!t || !db || currentSession?.role !== "platform_boss") return;
+        await db.ref(`schools/${t.getAttribute("data-toggle-school")}/info/status`).set(t.getAttribute("data-next-status"));
+      });
+
+      document.getElementById("school-tabs").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-tab]");
+        if (!btn) return;
+        const tabId = btn.getAttribute("data-tab");
+        switchSchoolTab(tabId);
+        if (tabId === "tab-overview") loadSchoolOverviewAttendance();
+      });
+
+      document.getElementById("create-class-form").addEventListener("submit", handleCreateClass);
+      document.getElementById("classes-list-tbody").addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-delete-class]");
+        if (!btn || !db || !canManageSchool(currentSession?.role)) return;
+        const id = btn.getAttribute("data-delete-class");
+        await db.ref(`${schoolBasePath()}/classes/${id}`).remove();
+        await db.ref(`${schoolBasePath()}/students/${id}`).remove();
+      });
+
+      document.getElementById("create-student-form").addEventListener("submit", handleCreateStudents);
+      document.getElementById("filter-students-class").addEventListener("change", renderStudentsAdminTable);
+      document.getElementById("students-list-tbody").addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-delete-student]");
+        if (!btn || !db || !canManageSchool(currentSession?.role)) return;
+        await db.ref(`${schoolBasePath()}/students/${btn.getAttribute("data-student-class")}/${btn.getAttribute("data-delete-student")}`).remove();
+      });
+
+      document.getElementById("create-staff-form").addEventListener("submit", handleCreateStaff);
+      document.getElementById("staff-list-tbody").addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-delete-staff]");
+        if (!btn || !db || !canManageSchool(currentSession?.role)) return;
+        await db.ref(`${schoolBasePath()}/staff/${btn.getAttribute("data-delete-staff")}`).remove();
+      });
+
+      document.getElementById("att-class-select").addEventListener("change", () => { showBoxAlert("att-alert", ""); loadSelectedClassAttendance(); });
+      document.getElementById("att-date-input").addEventListener("change", () => { showBoxAlert("att-alert", ""); loadSelectedClassAttendance(); });
+      document.getElementById("overview-date-input").addEventListener("change", loadSchoolOverviewAttendance);
+
+      document.getElementById("att-students-tbody").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-att-st]");
+        if (!btn) return;
+        const stId = btn.getAttribute("data-att-st");
+        if (!currentDayAttendance[stId]) currentDayAttendance[stId] = { status: "present", note: "" };
+        currentDayAttendance[stId].status = btn.getAttribute("data-att-val");
+        renderAttendanceStudentsTable();
+      });
+
+      document.getElementById("att-students-tbody").addEventListener("input", (e) => {
+        const inp = e.target.closest("[data-att-note]");
+        if (!inp) return;
+        const stId = inp.getAttribute("data-att-note");
+        if (!currentDayAttendance[stId]) currentDayAttendance[stId] = { status: "present", note: "" };
+        currentDayAttendance[stId].note = inp.value;
+      });
+
+      document.getElementById("mark-all-present-btn").addEventListener("click", () => {
+        Object.keys(currentDayAttendance).forEach((id) => { currentDayAttendance[id].status = "present"; });
+        renderAttendanceStudentsTable();
+      });
+
+      document.getElementById("save-attendance-btn").addEventListener("click", handleSaveAttendance);
+      document.getElementById("load-archive-btn").addEventListener("click", handleLoadMonthlyArchive);
+      document.getElementById("export-archive-csv-btn").addEventListener("click", handleExportArchiveCsv);
+      document.getElementById("refresh-absent-queue-btn").addEventListener("click", handleRefreshAbsentQueue);
+      document.getElementById("parent-check-btn").addEventListener("click", handleParentCheck);
+    });
+  </script>
+</body>
+</html>
